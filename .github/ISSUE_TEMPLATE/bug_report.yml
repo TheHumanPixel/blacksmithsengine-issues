@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in Blacksmith's Engine crashes, looks wrong or doesn't work
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please report one bug per issue. Everything you post here is public.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the existing reports and didn't find this bug
+          required: true
+        - label: I am using the newest version of Blacksmith's Engine for my Minecraft version
+          required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - "26.4.1"
+        - "26.4"
+        - "26.3"
+        - "26.2"
+        - "26.1.2"
+        - "1.21.11"
+        - "1.21.1"
+        - "1.20.1"
+        - "Other (not actively supported, name it in the description)"
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options:
+        - NeoForge
+        - Fabric
+        - Forge
+    validations:
+      required: true
+  - type: input
+    id: loader_version
+    attributes:
+      label: Mod loader version
+      description: Shown in your launcher or at the top of the log.
+  - type: input
+    id: engine
+    attributes:
+      label: Blacksmith's Engine version
+      description: The number in the jar's file name or in the mods list.
+      placeholder: "0.6.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Multiplayer server
+        - Both
+        - Before joining a world (startup or menus)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Say what went wrong and what you expected instead. Screenshots and videos help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See the bug
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or crash report
+      description: Drag in `logs/latest.log`, plus the newest file from `crash-reports` if the game crashed. Check them for anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: List the other mods you use, or the modpack's name and version. Does it still happen without them?
