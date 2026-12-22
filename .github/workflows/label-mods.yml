@@ -1,0 +1,50 @@
+name: Label affected mods
+
+# Adds a label for each mod picked under "Affected mods" in the bug report form.
+# A new mod needs: an option in bug_report.yml, a line in MODS below, and a label with the same name.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const MODS = [
+              "Better UX",
+              "Blacksmith's Engine",
+              "Cursed Blade",
+              "Enchantress",
+              "Gulom",
+              "New Challenge",
+              "Player Editor",
+              "Roguelite Advancements",
+              "Roguelite Gear",
+              "Roguelite Loot",
+              "Sparky",
+              "Wandering Caravan"
+            ];
+            // The form writes the picks as "### Affected mods", then one comma-separated line.
+            const picked = (body) => {
+              const match = /^### Affected mods\s*\n+([^\n]+)/m.exec((body || "").replace(/\r/g, ""));
+              const names = match ? match[1].split(",").map((name) => name.trim()) : [];
+              return MODS.filter((mod) => names.includes(mod));
+            };
+            const { issue, changes } = context.payload;
+            const now = picked(issue.body);
+            // On an edit, only touch labels whose pick changed, so labels set by hand stay.
+            const before = changes?.body ? picked(changes.body.from) : [];
+            const target = { owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number };
+            const current = issue.labels.map((label) => label.name);
+            const add = now.filter((mod) => !before.includes(mod) && !current.includes(mod));
+            const remove = before.filter((mod) => !now.includes(mod) && current.includes(mod));
+            if (context.payload.action === "edited" && !changes?.body) return;
+            if (add.length) await github.rest.issues.addLabels({ ...target, labels: add });
+            for (const name of remove) await github.rest.issues.removeLabel({ ...target, name });
